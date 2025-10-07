@@ -27,6 +27,7 @@ config/icon="res://icon.png"
 [autoload]
 
 GDLogger="*res://scripts/main/gd_logger.gd"
+Global="*res://scripts/main/global.gd"
 
 [editor]
 
