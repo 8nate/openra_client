@@ -7,7 +7,6 @@
 
 extends Node
 
-
 var _mp_connection: MPConnection
 
 
@@ -15,11 +14,14 @@ func _ready() -> void:
 	
 	GDLogger.log_info_v("Game::_ready()")
 	
-	Global.root_node = self
+	yield(get_tree(), "idle_frame") # wait until scene tree is done being setup
 	
-	# Connect to test server
-	yield(get_tree(), "idle_frame")
+	# Attach viewport controller to primary camera
+	Global.camera.set_viewport_controller("/root/game/viewport_controller")
+	Global.camera.current = true
+	
 	connect_to_server("127.0.0.1", 4200)
+
 
 
 func connect_to_server(address: String, port: int) -> void:
