@@ -52,17 +52,26 @@ func _ready() -> void:
 	var http = HTTPRequest.new()
 	add_child(http)
 	
-	http.request("http://127.0.0.1:8080/map_layout")
+	# Request map asset list
+	http.request("http://127.0.0.1:8080/asset_list")
 	
 	var result = yield(http, "request_completed")
+	var res_bytes = result[3]
+	var res_str = res_bytes.get_string_from_ascii()
+	var res_data = str2var(res_str)
+	
+	print(res_data)
+	
+	# Request map layout
+	http.request("http://127.0.0.1:8080/map_layout")
+	
+	result = yield(http, "request_completed")
 	var map_bytes = result[3]
 	var map_str = map_bytes.get_string_from_ascii()
 	var map_data = str2var(map_str)
 	Global.map.generate(map_data)
 	
-	
 	connect_to_server("127.0.0.1", 4200)
-	
 
 
 func _physics_process(_delta: float) -> void:

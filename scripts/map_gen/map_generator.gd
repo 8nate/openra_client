@@ -110,7 +110,5 @@ func generate(data: Dictionary) -> void:
 	if data.has("buildings"):
 		_generate_buildings(data.buildings)
 	
-	print(data["local"])
-	
 	if data.has("local"):
 		_generate_prefabs(data.local)
