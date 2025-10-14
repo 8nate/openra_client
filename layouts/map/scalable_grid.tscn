@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://assets/maps/grid_128x.png" type="Texture" id=1]
+[ext_resource path="res://scripts/map_gen/scalable_grid.gd" type="Script" id=2]
+
+[node name="scalable_grid" type="Sprite"]
+modulate = Color( 1, 1, 1, 0.0470588 )
+texture = ExtResource( 1 )
+region_enabled = true
+script = ExtResource( 2 )

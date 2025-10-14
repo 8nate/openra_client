@@ -7,7 +7,6 @@
 
 extends Node
 
-
 var _follow_target: WPlayer_GD
 
 

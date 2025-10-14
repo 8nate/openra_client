@@ -28,3 +28,6 @@ func _physics_process(delta: float) -> void:
 	var mpos = get_viewport().get_mouse_position()
 	
 	_look_angle = center.angle_to_point(mpos) + PI # PI=180d
+	
+	if is_nan(_look_angle):
+		_look_angle = 0.0

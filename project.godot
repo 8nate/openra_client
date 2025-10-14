@@ -9,6 +9,11 @@
 config_version=4
 
 _global_script_classes=[ {
+"base": "CollisionPolygon2D",
+"class": "DebugPolygon",
+"language": "GDScript",
+"path": "res://scripts/tools/debug_polygon.gd"
+}, {
 "base": "Control",
 "class": "InputRect",
 "language": "GDScript",
@@ -18,6 +23,21 @@ _global_script_classes=[ {
 "class": "MPConnection",
 "language": "GDScript",
 "path": "res://scripts/mp/mp_connection.gd"
+}, {
+"base": "Node2D",
+"class": "MapBuilding",
+"language": "GDScript",
+"path": "res://scripts/map_gen/map_building.gd"
+}, {
+"base": "Node2D",
+"class": "MapGenerator",
+"language": "GDScript",
+"path": "res://scripts/map_gen/map_generator.gd"
+}, {
+"base": "Node2D",
+"class": "MapStaticObject",
+"language": "GDScript",
+"path": "res://scripts/map_gen/map_static_object.gd"
 }, {
 "base": "Node",
 "class": "PlayerSpawner",
@@ -30,8 +50,12 @@ _global_script_classes=[ {
 "path": "res://scripts/w_player.gd"
 } ]
 _global_script_class_icons={
+"DebugPolygon": "",
 "InputRect": "",
 "MPConnection": "",
+"MapBuilding": "",
+"MapGenerator": "",
+"MapStaticObject": "",
 "PlayerSpawner": "",
 "WPlayer_GD": ""
 }
@@ -48,6 +72,9 @@ GDLogger="*res://scripts/main/gd_logger.gd"
 Global="*res://scripts/main/global.gd"
 UserInput="*res://scripts/main/user_input.gd"
 CameraHandler="*res://scripts/main/camera_handler.gd"
+__Mp_SyncEffects="*res://scripts/mp/mp_sync_effects.gd"
+__Mp_MapSync="*res://scripts/mp/mp_map_sync.gd"
+EngineShell="*res://scripts/main/engine_shell.gd"
 
 [debug]
 
@@ -64,7 +91,6 @@ window/size/height=1080
 
 [editor]
 
-main_run_args="-v"
 scene_naming=2
 
 [editor_plugins]
@@ -97,6 +123,11 @@ move_right={
 "events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":0,"physical_scancode":68,"unicode":0,"echo":false,"script":null)
  ]
 }
+_dbg_command_prompt={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":0,"physical_scancode":96,"unicode":0,"echo":false,"script":null)
+ ]
+}
 
 [node]
 
@@ -104,6 +135,7 @@ name_casing=2
 
 [physics]
 
+common/physics_fps=144
 common/enable_pause_aware_picking=true
 
 [rendering]

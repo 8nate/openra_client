@@ -10,9 +10,36 @@ extends Node
 var _mp_connection: MPConnection
 
 
+func _init() -> void:
+	
+	AssetLoader.add_preload_path("res://icon.png")
+	
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_floor.png")
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_roof.png")
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_walls.png")
+	
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_floor.png")
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_walls.png")
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_roof.png")
+	
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_floor.png")
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_walls.png")
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_roof.png")
+	
+	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building3_walls.png")
+	
+	AssetLoader.add_preload_path("res://assets/maps/tree.png")
+	AssetLoader.add_preload_path("res://assets/maps/tree_shadow.png")
+	
+	AssetLoader.add_preload_path("res://layouts/map/door.tscn")
+	AssetLoader.add_preload_path("res://layouts/map/window.tscn")
+
+
 func _ready() -> void:
 	
 	GDLogger.log_info_v("Game::_ready()")
+	
+	AssetLoader.preload() # preload core assets
 	
 	yield(get_tree(), "idle_frame") # wait until scene tree is done being setup
 	
@@ -20,8 +47,20 @@ func _ready() -> void:
 	Global.camera.set_viewport_controller("/root/game/viewport_controller")
 	Global.camera.current = true
 	
+	var http = HTTPRequest.new()
+	add_child(http)
+	
+	http.request("http://10.0.0.50:8080/map_layout")
+	
+	var result = yield(http, "request_completed")
+	var map_bytes = result[3]
+	var map_str = map_bytes.get_string_from_ascii()
+	var map_data = str2var(map_str)
+	Global.map.generate(map_data)
+	
+	
 	connect_to_server("127.0.0.1", 4200)
-
+	
 
 
 func connect_to_server(address: String, port: int) -> void:

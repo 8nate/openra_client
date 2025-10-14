@@ -58,8 +58,19 @@ func _ready() -> void:
 	
 	get_tree().set_network_peer(_transfer_layer)
 	
+	# create latency calc timer
+	var timer = Timer.new()
+	timer.wait_time = 0.5
+	timer.autostart = true
+	timer.connect("timeout", self, "_latency_calc_timeout")
+	add_child(timer)
+	
 	GDLogger.log_info_v("MPConnection: Making game server connection")
 
+
+func _latency_calc_timeout() -> void:
+	if _transfer_layer_connected:
+		rpc_id(1, "calculate_packet_latency", OS.get_system_time_msecs())
 
 
 func _connection_failed() -> void:
@@ -93,19 +104,33 @@ func send_input_packet() -> void:
 	rpc_unreliable_id(1, "transfer_peer_input_packet", data)
 
 
+puppet func update_global_clock(global_clock: int, transfer_ts: int) -> void:
+	WorldSync.sync_global_clock(global_clock, transfer_ts)
+
+puppet func update_packet_latency(transfer_ts: int) -> void:
+	WorldSync.calculate_packet_latency(transfer_ts)
+
 
 puppet func sync_world_state(ws_data: Array) -> void:
 	
 	WorldSync.unpack_state_data(ws_data)
+
+
+puppet func sync_map_state(ms_data: Dictionary) -> void:
 	
-	# force redraw camera
-	CameraHandler.follow_update()
+	WorldSync.unpack_map_data(ms_data)
 
 
 func _physics_process(delta: float) -> void:
 	
 	if _transfer_layer_connected:
+		_transfer_layer.poll()
 		
 		send_input_packet()
 		
-		_transfer_layer.poll()
+		rpc_id(1, "calculate_clock_diff", OS.get_system_time_msecs())
+		
+		WorldSync.interpolate(delta)
+		
+		# force redraw camera
+		CameraHandler.follow_update()
