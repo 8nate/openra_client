@@ -11,6 +11,7 @@ extends Node2D
 
 var _static_obj_parent: Node2D
 var _building_parent: Node2D
+var _local_scene_parent: Node2D
 
 
 const GRID_SCENE = preload("res://layouts/map/scalable_grid.tscn")
@@ -25,6 +26,10 @@ func _ready() -> void:
 	_building_parent = Node2D.new()
 	_building_parent.name = "buildings"
 	add_child(_building_parent)
+	
+	_local_scene_parent = Node2D.new()
+	_local_scene_parent.name = "local"
+	add_child(_local_scene_parent)
 
 
 func _generate_static(static_obj_data: Dictionary) -> void:
@@ -68,6 +73,24 @@ func _generate_buildings(building_data: Dictionary) -> void:
 					obj.add_child(inst)
 
 
+func _generate_prefabs(prefab_data: Dictionary) -> void:
+	for path in prefab_data:
+		var prefab = prefab_data[path]
+		var local_path = prefab.get("local_path")
+		
+		if not local_path:
+			continue
+		
+		var res = AssetLoader.get_resource(local_path)
+		if res is PackedScene:
+			var inst = res.instance()
+			inst.name = path
+			inst.position = prefab.get("position", Vector2.ZERO)
+			inst.scale = prefab.get("scale", Vector2.ONE)
+			inst.rotation = prefab.get("rotation", 0.0)
+			_local_scene_parent.add_child(inst)
+
+
 func generate(data: Dictionary) -> void:
 	
 	if data.has("ground_color"):
@@ -86,3 +109,8 @@ func generate(data: Dictionary) -> void:
 	
 	if data.has("buildings"):
 		_generate_buildings(data.buildings)
+	
+	print(data["local"])
+	
+	if data.has("local"):
+		_generate_prefabs(data.local)

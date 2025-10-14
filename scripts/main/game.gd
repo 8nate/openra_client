@@ -33,6 +33,8 @@ func _init() -> void:
 	
 	AssetLoader.add_preload_path("res://layouts/map/door.tscn")
 	AssetLoader.add_preload_path("res://layouts/map/window.tscn")
+	
+	AssetLoader.add_preload_path("res://layouts/w_player.tscn")
 
 
 func _ready() -> void:
@@ -50,7 +52,7 @@ func _ready() -> void:
 	var http = HTTPRequest.new()
 	add_child(http)
 	
-	http.request("http://10.0.0.50:8080/map_layout")
+	http.request("http://127.0.0.1:8080/map_layout")
 	
 	var result = yield(http, "request_completed")
 	var map_bytes = result[3]
@@ -61,6 +63,12 @@ func _ready() -> void:
 	
 	connect_to_server("127.0.0.1", 4200)
 	
+
+
+func _physics_process(_delta: float) -> void:
+	
+	if Input.is_action_just_pressed("window_fullscreen"):
+		OS.window_fullscreen = !OS.window_fullscreen
 
 
 func connect_to_server(address: String, port: int) -> void:
