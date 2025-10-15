@@ -2,7 +2,7 @@
 
 [ext_resource path="res://assets/maps/door.png" type="Texture" id=1]
 [ext_resource path="res://assets/maps/door_frame.png" type="Texture" id=2]
-[ext_resource path="res://scripts/int_door.gd" type="Script" id=3]
+[ext_resource path="res://scripts/map_types/int_door.gd" type="Script" id=3]
 
 [node name="int_door" type="Node2D"]
 script = ExtResource( 3 )

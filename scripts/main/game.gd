@@ -11,30 +11,32 @@ var _mp_connection: MPConnection
 
 
 func _init() -> void:
+#
+#	AssetLoader.add_preload_path("res://icon.png")
+#
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_floor.png")
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_roof.png")
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_walls.png")
+#
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_floor.png")
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_walls.png")
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_roof.png")
+#
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_floor.png")
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_walls.png")
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_roof.png")
+#
+#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building3_walls.png")
+#
+#	AssetLoader.add_preload_path("res://assets/maps/tree.png")
+#	AssetLoader.add_preload_path("res://assets/maps/tree_shadow.png")
+#
+#	AssetLoader.add_preload_path("res://layouts/map/door.tscn")
+#	AssetLoader.add_preload_path("res://layouts/map/window.tscn")
+#
+#	AssetLoader.add_preload_path("res://layouts/w_player.tscn")
 	
-	AssetLoader.add_preload_path("res://icon.png")
-	
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_floor.png")
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_roof.png")
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_walls.png")
-	
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_floor.png")
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_walls.png")
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_roof.png")
-	
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_floor.png")
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_walls.png")
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_roof.png")
-	
-	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building3_walls.png")
-	
-	AssetLoader.add_preload_path("res://assets/maps/tree.png")
-	AssetLoader.add_preload_path("res://assets/maps/tree_shadow.png")
-	
-	AssetLoader.add_preload_path("res://layouts/map/door.tscn")
-	AssetLoader.add_preload_path("res://layouts/map/window.tscn")
-	
-	AssetLoader.add_preload_path("res://layouts/w_player.tscn")
+	pass
 
 
 func _ready() -> void:
@@ -60,7 +62,7 @@ func _ready() -> void:
 	var res_str = res_bytes.get_string_from_ascii()
 	var res_data = str2var(res_str)
 	
-	print(res_data)
+	AssetLoader.load_asset_pool(res_data)
 	
 	# Request map layout
 	http.request("http://127.0.0.1:8080/map_layout")

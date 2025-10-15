@@ -25,10 +25,6 @@ var roof_polygon_data = null
 var window_data = []
 
 
-const WINDOW_AREA_SCENE = preload("res://layouts/map/window_area.tscn")
-
-
-
 func _set_renderer_texture(texture_path: String, renderer: Sprite) -> void:
 	if not texture_path:
 		return
@@ -60,11 +56,16 @@ func _ready() -> void:
 	_roof_area.add_child(_roof_area_polygon)
 	
 	if window_data:
-		for data in window_data:
-			var inst = WINDOW_AREA_SCENE.instance()
-			inst.position = data.get("position", Vector2.ZERO)
-			inst.rotation = data.get("rotation", Vector2.ZERO)
-			_roof_area.add_child(inst)
+		pass
+#		for data in window_data:
+#			var inst = WINDOW_AREA_SCENE.instance()
+#			inst.position = data.get("position", Vector2.ZERO)
+#			inst.rotation = data.get("rotation", Vector2.ZERO)
+#			_roof_area.add_child(inst)
+
+
+func get_roof_area() -> Area2D:
+	return _roof_area
 
 
 func _building_entered(area: Area2D) -> void:
