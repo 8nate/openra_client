@@ -7,39 +7,17 @@
 
 extends Node
 
+
 var _mp_connection: MPConnection
 
 
 func _init() -> void:
-#
-#	AssetLoader.add_preload_path("res://icon.png")
-#
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_floor.png")
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_roof.png")
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_hut_walls.png")
-#
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_floor.png")
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_walls.png")
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building1_roof.png")
-#
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_floor.png")
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_walls.png")
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building2_roof.png")
-#
-#	AssetLoader.add_preload_path("res://assets/maps/unnamed04/u04_building3_walls.png")
-#
-#	AssetLoader.add_preload_path("res://assets/maps/tree.png")
-#	AssetLoader.add_preload_path("res://assets/maps/tree_shadow.png")
-#
-#	AssetLoader.add_preload_path("res://layouts/map/door.tscn")
-#	AssetLoader.add_preload_path("res://layouts/map/window.tscn")
-#
-#	AssetLoader.add_preload_path("res://layouts/w_player.tscn")
-	
 	pass
 
 
 func _ready() -> void:
+	
+	add_child(APIInterface)
 	
 	GDLogger.log_info_v("Game::_ready()")
 	
@@ -61,8 +39,7 @@ func _ready() -> void:
 	var res_bytes = result[3]
 	var res_str = res_bytes.get_string_from_ascii()
 	var res_data = str2var(res_str)
-	
-	AssetLoader.load_asset_pool(res_data)
+	AssetSync.load_server_assets(res_data)
 	
 	# Request map layout
 	http.request("http://127.0.0.1:8080/map_layout")
@@ -72,6 +49,8 @@ func _ready() -> void:
 	var map_str = map_bytes.get_string_from_ascii()
 	var map_data = str2var(map_str)
 	Global.map.generate(map_data)
+	
+	yield(get_tree(), "idle_frame")
 	
 	connect_to_server("127.0.0.1", 4200)
 

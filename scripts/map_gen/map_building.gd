@@ -20,6 +20,7 @@ var _roof_renderer = Sprite.new()
 
 var _roof_area = Area2D.new()
 var _roof_area_polygon = CollisionPolygon2D.new()
+var _roof_tween = Tween.new()
 
 var roof_polygon_data = null
 var window_data = []
@@ -46,6 +47,7 @@ func _ready() -> void:
 	_roof_renderer.z_index = 1
 	
 	add_child(_roof_area)
+	add_child(_roof_tween)
 	
 	_roof_area.connect("area_entered", self, "_building_entered")
 	_roof_area.connect("area_exited", self, "_building_exited")
@@ -54,14 +56,6 @@ func _ready() -> void:
 		_roof_area_polygon.polygon = roof_polygon_data
 	
 	_roof_area.add_child(_roof_area_polygon)
-	
-	if window_data:
-		pass
-#		for data in window_data:
-#			var inst = WINDOW_AREA_SCENE.instance()
-#			inst.position = data.get("position", Vector2.ZERO)
-#			inst.rotation = data.get("rotation", Vector2.ZERO)
-#			_roof_area.add_child(inst)
 
 
 func get_roof_area() -> Area2D:
@@ -70,8 +64,10 @@ func get_roof_area() -> Area2D:
 
 func _building_entered(area: Area2D) -> void:
 	if area.is_in_group("__roof_detect"):
-		_roof_renderer.hide()
+		_roof_tween.interpolate_property(_roof_renderer, "modulate", Color.white, Color.transparent, 0.08, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		_roof_tween.start()
 
 func _building_exited(area: Area2D) -> void:
 	if area.is_in_group("__roof_detect"):
-		_roof_renderer.show()
+		_roof_tween.interpolate_property(_roof_renderer, "modulate", Color.transparent, Color.white, 0.08, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		_roof_tween.start()

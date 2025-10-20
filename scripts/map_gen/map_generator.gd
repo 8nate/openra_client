@@ -14,7 +14,7 @@ var _building_parent: Node2D
 var _local_scene_parent: Node2D
 
 
-const GRID_SCENE = preload("res://layouts/map/scalable_grid.tscn")
+const GRID_SCENE = preload("res://layouts/maps/scalable_grid.tscn")
 
 
 func _ready() -> void:
@@ -43,8 +43,10 @@ func _generate_static(static_obj_data: Dictionary) -> void:
 
 
 func _generate_buildings(building_data: Dictionary) -> void:
-	for obj_data in building_data.values():
+	for obj_path in building_data:
+		var obj_data = building_data[obj_path]
 		var obj = MapBuilding.new()
+		obj.name = obj_path
 		obj.position = obj_data.get("position", Vector2.ZERO)
 		obj.scale = obj_data.get("scale", Vector2.ONE)
 		obj.rotation = obj_data.get("rotation", 0.0)
@@ -52,7 +54,6 @@ func _generate_buildings(building_data: Dictionary) -> void:
 		obj.walls_texture = obj_data.get("walls_texture", "")
 		obj.roof_texture = obj_data.get("roof_texture", "")
 		obj.roof_polygon_data = obj_data.get("roof_area_polygon", [])
-		obj.window_data = obj_data.get("windows", [])
 		_building_parent.add_child(obj)
 		
 		if obj_data.get("prefabs"):
@@ -63,7 +64,8 @@ func _generate_buildings(building_data: Dictionary) -> void:
 				if not local_path:
 					continue
 				
-				var res = AssetLoader.get_resource(local_path)
+				var res = PrefabLoader.get_prefab(local_path)
+				
 				if res is PackedScene:
 					var inst = res.instance()
 					inst.name = path
@@ -81,7 +83,8 @@ func _generate_prefabs(prefab_data: Dictionary) -> void:
 		if not local_path:
 			continue
 		
-		var res = AssetLoader.get_resource(local_path)
+		var res = PrefabLoader.get_prefab(local_path)
+		
 		if res is PackedScene:
 			var inst = res.instance()
 			inst.name = path

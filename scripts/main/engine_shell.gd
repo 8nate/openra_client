@@ -12,9 +12,11 @@ extends Node
 func run_command(command: String):
 	var sc = GDScript.new()
 	var ref = Reference.new()
-	sc.set_source_code("func eval(): " + command)
+	sc.set_source_code("func eval(): return " + command)
 	var err = sc.reload()
 	if err == OK:
 		ref.set_script(sc)
-		return ref.eval()
+		var ret = ref.eval()
+		return str(ret)
+	
 	return err

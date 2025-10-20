@@ -102,6 +102,7 @@ func send_input_packet() -> void:
 	var inp_packet = UserInput.get_input_packet()
 	var data = inp_packet.get_packed()
 	rpc_unreliable_id(1, "transfer_peer_input_packet", data)
+	UserInput.frame_reset()
 
 
 puppet func update_global_clock(global_clock: int, transfer_ts: int) -> void:
@@ -111,14 +112,17 @@ puppet func update_packet_latency(transfer_ts: int) -> void:
 	WorldSync.calculate_packet_latency(transfer_ts)
 
 
+
+puppet func set_door_bindings(bind_data: Dictionary) -> void:
+	EnvironmentSync.bind_door_objects(bind_data)
+
+
 puppet func sync_world_state(ws_data: Array) -> void:
-	
 	WorldSync.unpack_state_data(ws_data)
 
 
-puppet func sync_map_state(ms_data: Dictionary) -> void:
-	
-	WorldSync.unpack_map_data(ms_data)
+puppet func sync_environment_state(env_data: Dictionary) -> void:
+	EnvironmentSync.unpack_state_data(env_data)
 
 
 func _physics_process(delta: float) -> void:

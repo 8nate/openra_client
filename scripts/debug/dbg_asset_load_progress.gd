@@ -9,13 +9,14 @@ extends Panel
 
 
 func _ready() -> void:
-	AssetLoader.connect("load_step", self, "_load_step")
-	AssetLoader.connect("load_complete", self, "_load_complete")
+	AssetSync.connect("load_step", self, "_load_step")
+	AssetSync.connect("load_complete", self, "_load_complete")
 
 
 
 func _load_step(progress: int) -> void:
-	print(progress)
+	$"%progress_bar".value = progress
 
 func _load_complete() -> void:
 	print("Loading complete")
+	hide()
