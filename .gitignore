@@ -1,2 +1,7 @@
 .import/
 .mono/
+unpack/
+
+*.gdc
+*.remap
+*.exe

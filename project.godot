@@ -9,6 +9,11 @@
 config_version=4
 
 _global_script_classes=[ {
+"base": "Node",
+"class": "BulletSpawner",
+"language": "GDScript",
+"path": "res://scripts/local/bullet_spawner.gd"
+}, {
 "base": "Panel",
 "class": "DebugMenu_Base",
 "language": "GDScript",
@@ -19,25 +24,30 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/tools/debug_polygon.gd"
 }, {
+"base": "Reference",
+"class": "GDMath",
+"language": "GDScript",
+"path": "res://scripts/main/gd_math.gd"
+}, {
+"base": "Control",
+"class": "GameHUD",
+"language": "GDScript",
+"path": "res://scripts/game_hud.gd"
+}, {
 "base": "Control",
 "class": "InputRect",
 "language": "GDScript",
 "path": "res://scripts/main/input_rect.gd"
 }, {
+"base": "Resource",
+"class": "LocalWeaponDefinition",
+"language": "GDScript",
+"path": "res://scripts/resource/local_weapon_def.gd"
+}, {
 "base": "Node",
 "class": "MPConnection",
 "language": "GDScript",
 "path": "res://scripts/mp/mp_connection.gd"
-}, {
-"base": "Node2D",
-"class": "MapBuilding",
-"language": "GDScript",
-"path": "res://scripts/map_gen/map_building.gd"
-}, {
-"base": "Node2D",
-"class": "MapGenerator",
-"language": "GDScript",
-"path": "res://scripts/map_gen/map_generator.gd"
 }, {
 "base": "Node2D",
 "class": "MapStaticObject",
@@ -47,23 +57,49 @@ _global_script_classes=[ {
 "base": "Node",
 "class": "PlayerSpawner",
 "language": "GDScript",
-"path": "res://scripts/mp/player_spawner.gd"
+"path": "res://scripts/local/player_spawner.gd"
+}, {
+"base": "Node",
+"class": "WPlayerAnimator",
+"language": "GDScript",
+"path": "res://scripts/w_player_animator.gd"
+}, {
+"base": "Node2D",
+"class": "WPlayerIKController",
+"language": "GDScript",
+"path": "res://scripts/w_player_ik_controller.gd"
 }, {
 "base": "WPlayer",
 "class": "WPlayer_GD",
 "language": "GDScript",
 "path": "res://scripts/w_player.gd"
+}, {
+"base": "Node2D",
+"class": "_MapBuilding",
+"language": "GDScript",
+"path": "res://scripts/map_gen/map_building.gd"
+}, {
+"base": "Node2D",
+"class": "_MapGenerator",
+"language": "GDScript",
+"path": "res://scripts/map_gen/map_generator.gd"
 } ]
 _global_script_class_icons={
+"BulletSpawner": "",
 "DebugMenu_Base": "",
 "DebugPolygon": "",
+"GDMath": "",
+"GameHUD": "",
 "InputRect": "",
+"LocalWeaponDefinition": "",
 "MPConnection": "",
-"MapBuilding": "",
-"MapGenerator": "",
 "MapStaticObject": "",
 "PlayerSpawner": "",
-"WPlayer_GD": ""
+"WPlayerAnimator": "",
+"WPlayerIKController": "",
+"WPlayer_GD": "",
+"_MapBuilding": "",
+"_MapGenerator": ""
 }
 
 [application]
@@ -82,6 +118,9 @@ __Mp_SyncEffects="*res://scripts/mp/mp_sync_effects.gd"
 EngineShell="*res://scripts/main/engine_shell.gd"
 PrefabLoader="*res://scripts/prefab_loader.gd"
 AssetSync="*res://scripts/asset_sync.gd"
+WeaponDefHandler="*res://scripts/local/weapon_def_handler.gd"
+MpManager="*res://scripts/mp/mp_manager.gd"
+AudioHandler="*res://scripts/main/audio_handler.gd"
 
 [debug]
 
@@ -148,6 +187,36 @@ interact={
 actuate={
 "deadzone": 0.5,
 "events": [ Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"button_mask":0,"position":Vector2( 0, 0 ),"global_position":Vector2( 0, 0 ),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"doubleclick":false,"script":null)
+ ]
+}
+loadout0={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":0,"physical_scancode":49,"unicode":0,"echo":false,"script":null)
+ ]
+}
+loadout1={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":0,"physical_scancode":50,"unicode":0,"echo":false,"script":null)
+ ]
+}
+loadout2={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":0,"physical_scancode":51,"unicode":0,"echo":false,"script":null)
+ ]
+}
+loadout3={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":0,"physical_scancode":52,"unicode":0,"echo":false,"script":null)
+ ]
+}
+reload={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":0,"physical_scancode":82,"unicode":0,"echo":false,"script":null)
+ ]
+}
+debug_spawn_bot={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":16777245,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
  ]
 }
 

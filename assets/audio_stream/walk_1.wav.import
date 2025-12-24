@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/walk_1.wav-f8701b25aaf420a5706b5dd04570eb4a.sample"
+
+[deps]
+
+source_file="res://assets/audio_stream/walk_1.wav"
+dest_files=[ "res://.import/walk_1.wav-f8701b25aaf420a5706b5dd04570eb4a.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

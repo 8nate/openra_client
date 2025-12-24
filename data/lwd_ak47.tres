@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://scripts/resource/local_weapon_def.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+name = "ak47"
+display_name = "AK-47"
+arm_left_position = Vector2( -4, -13 )
+arm_left_angle = 6.8
+arm_right_position = Vector2( 14, 12 )
+arm_right_angle = -10.8
+weapon_position = Vector2( 0, -32 )
+weapon_rotation = 90.0
+muzzle_position = Vector2( 0, -100 )
+added_zoom = Vector2( 0, 0 )
+audio_stream_path = "res://assets/audio_stream/ak47_shot0.wav"
+override_texture_path_full = ""
+override_texture_path_top = ""

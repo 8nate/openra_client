@@ -18,5 +18,4 @@ func run_command(command: String):
 		ref.set_script(sc)
 		var ret = ref.eval()
 		return str(ret)
-	
 	return err

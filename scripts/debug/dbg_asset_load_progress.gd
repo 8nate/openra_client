@@ -18,5 +18,4 @@ func _load_step(progress: int) -> void:
 	$"%progress_bar".value = progress
 
 func _load_complete() -> void:
-	print("Loading complete")
 	hide()

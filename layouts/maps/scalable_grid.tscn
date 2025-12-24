@@ -5,6 +5,7 @@
 
 [node name="scalable_grid" type="Sprite"]
 modulate = Color( 1, 1, 1, 0.0470588 )
+z_index = -2
 texture = ExtResource( 1 )
 region_enabled = true
 script = ExtResource( 2 )

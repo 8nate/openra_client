@@ -5,7 +5,7 @@
 #
 
 
-class_name MapBuilding
+class_name _MapBuilding
 
 extends Node2D
 

@@ -23,6 +23,10 @@ var _server_address = {
 }
 
 
+signal mp_connected()
+signal mp_disconnected()
+
+
 func get_network_id() -> int:
 	return _network_id
 
@@ -68,6 +72,16 @@ func _ready() -> void:
 	GDLogger.log_info_v("MPConnection: Making game server connection")
 
 
+func set_address(address: String, port: int, secure := 0) -> void:
+	_server_address.ip = address
+	_server_address.port = port
+	_server_address.secure = secure
+
+
+func is_transfer_layer_active() -> bool:
+	return _transfer_layer_connected
+
+
 func _latency_calc_timeout() -> void:
 	if _transfer_layer_connected:
 		rpc_id(1, "calculate_packet_latency", OS.get_system_time_msecs())
@@ -79,23 +93,29 @@ func _connection_failed() -> void:
 	_network_id = 0
 	
 	GDLogger.log_error_v("MPConnection: failed to connect to server")
+	
+	emit_signal("mp_disconnected")
 
 
 func _connection_succeeded() -> void:
 	
-	_transfer_layer_connected = true
-	_network_id = get_tree().get_network_unique_id()
-	
 	GDLogger.log_info_v("MPConnection: connected to game server")
 	
+	_transfer_layer_connected = true
+	_network_id = get_tree().get_network_unique_id()
 	Global.player_spawner.spawn_local_player(_network_id)
+	
+	send_loadout_info(["ak47", "tu90", "imp", "frag"])
+	
+	emit_signal("mp_connected")
 
 
-func set_address(address: String, port: int, secure := 0) -> void:
-	_server_address.ip = address
-	_server_address.port = port
-	_server_address.secure = secure
+func send_user_info(user_info: Dictionary) -> void:
+	rpc_id(1, "transfer_peer_user_info", user_info)
 
+
+func send_loadout_info(loadout: PoolStringArray) -> void:
+	rpc_id(1, "transfer_peer_loadout_info", loadout)
 
 
 func send_input_packet() -> void:
@@ -112,6 +132,9 @@ puppet func update_packet_latency(transfer_ts: int) -> void:
 	WorldSync.calculate_packet_latency(transfer_ts)
 
 
+puppet func set_peer_mirror_data(mirror_data: Dictionary) -> void:
+	PeerMirror.update_mirror_data(mirror_data)
+	Global.update_nametags()
 
 puppet func set_door_bindings(bind_data: Dictionary) -> void:
 	EnvironmentSync.bind_door_objects(bind_data)
@@ -123,6 +146,10 @@ puppet func sync_world_state(ws_data: Array) -> void:
 
 puppet func sync_environment_state(env_data: Dictionary) -> void:
 	EnvironmentSync.unpack_state_data(env_data)
+
+
+puppet func update_hud_status_label(status_text: String) -> void:
+	Global.game_hud.update_status_label(status_text)
 
 
 func _physics_process(delta: float) -> void:
@@ -138,3 +165,7 @@ func _physics_process(delta: float) -> void:
 		
 		# force redraw camera
 		CameraHandler.follow_update()
+	
+	
+	if Input.is_action_just_pressed("debug_spawn_bot"):
+		rpc_id(1, "debug_spawn_bot")

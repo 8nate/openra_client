@@ -5,7 +5,7 @@
 #
 
 
-class_name MapGenerator
+class_name _MapGenerator
 extends Node2D
 
 

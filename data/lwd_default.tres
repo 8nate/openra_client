@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://scripts/resource/local_weapon_def.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+name = ""
+display_name = "Melee"
+arm_left_position = Vector2( -15, -18 )
+arm_left_angle = 0.0
+arm_right_position = Vector2( -15, 18 )
+arm_right_angle = 0.0
+weapon_position = Vector2( 0, 0 )
+weapon_rotation = 0.0
+muzzle_position = Vector2( 0, 0 )
+added_zoom = Vector2( 0, 0 )
+audio_stream_path = ""
+override_texture_path_full = ""
+override_texture_path_top = ""

@@ -1,0 +1,64 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://assets/smoke_particles.png" type="Texture" id=1]
+
+[sub_resource type="Curve" id=1]
+_data = [ Vector2( 0, 0.219318 ), 0.0, 0.0, 0, 0, Vector2( 1, 0.519318 ), 0.0, 0.0, 0, 0 ]
+
+[sub_resource type="Gradient" id=2]
+offsets = PoolRealArray( 0.015873, 0.11399, 0.440415, 1 )
+colors = PoolColorArray( 1, 1, 1, 0.0705882, 1, 1, 1, 0.501961, 1, 1, 1, 0.243137, 1, 1, 1, 0 )
+
+[sub_resource type="GDScript" id=3]
+script/source = "#
+# Copyright (c) 2025 OpenRA Project
+#
+# -- impact_particles.gd
+#
+
+
+extends CPUParticles2D
+
+
+
+func _ready() -> void:
+	emitting = true
+	
+
+func _on_timer_timeout() -> void:
+	queue_free()
+"
+
+[node name="impact_particles" type="CPUParticles2D"]
+emitting = false
+amount = 16
+lifetime = 0.5
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+randomness = 1.0
+lifetime_randomness = 0.62
+local_coords = false
+texture = ExtResource( 1 )
+emission_shape = 1
+emission_sphere_radius = 5.0
+direction = Vector2( 0, 0 )
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 5.0
+angular_velocity = 63.16
+angular_velocity_random = 0.13
+linear_accel = 100.0
+radial_accel = 100.0
+damping = 78.95
+scale_amount = 0.1
+scale_amount_curve = SubResource( 1 )
+color_ramp = SubResource( 2 )
+script = SubResource( 3 )
+
+[node name="timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]
