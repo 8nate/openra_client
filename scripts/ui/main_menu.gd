@@ -12,7 +12,7 @@ func _ready() -> void:
 	UserInput.disabled = true
 
 
-const DEBUG_SERVER_ADDR = "10.0.0.50"
+const DEBUG_SERVER_ADDR = "10.0.0.252"
 #const DEBUG_SERVER_ADDR = "173.32.31.219"
 
 func _on_button_pressed() -> void:

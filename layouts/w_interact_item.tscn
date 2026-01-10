@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://assets/weapons/ak47.png" type="Texture" id=1]
+[ext_resource path="res://scripts/w_interact_item.gd" type="Script" id=2]
+[ext_resource path="res://assets/circle.svg" type="Texture" id=3]
+
+[node name="w_interact_item" type="Node2D"]
+script = ExtResource( 2 )
+
+[node name="shadow" type="Sprite" parent="."]
+modulate = Color( 0, 0, 0, 0.196078 )
+scale = Vector2( 1.2, 1.2 )
+texture = ExtResource( 3 )
+
+[node name="weapon_tex" type="Sprite" parent="."]
+modulate = Color( 1, 1, 1, 0.784314 )
+rotation = -0.436332
+scale = Vector2( 0.18, 0.18 )
+texture = ExtResource( 1 )

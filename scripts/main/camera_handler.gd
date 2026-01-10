@@ -11,7 +11,7 @@ var _follow_target: WPlayer_GD
 
 
 func set_camera_follow_target(target: WPlayer_GD) -> void:
-	if _follow_target:
+	if is_instance_valid(_follow_target):
 		_follow_target.set_camera_follow(false)
 	_follow_target = target
 	_follow_target.set_camera_follow(true)

@@ -56,3 +56,10 @@ func delete_local_bullet(id: int) -> void:
 		wb.destroy()
 	else:
 		wb.queue_free()
+
+
+func clear_instances() -> void:
+	for id in _instance_map:
+		var inst = _instance_map[id]
+		inst.queue_free()
+	_instance_map = {}

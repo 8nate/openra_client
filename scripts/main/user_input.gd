@@ -12,6 +12,7 @@ var _move_dir: Vector2
 var _look_angle: float
 var _reload: bool
 var _interact: bool
+var _drop_item: bool
 var _actuate: bool
 var _actuate_oneshot: bool
 var _loadout_slot: int
@@ -27,6 +28,7 @@ func get_input_packet() -> InputPacket:
 	_input_packet.look_angle      = _look_angle
 	_input_packet.reload          = _reload
 	_input_packet.interact        = _interact
+	_input_packet.drop_item       = _drop_item
 	_input_packet.actuate         = _actuate
 	_input_packet.actuate_oneshot = _actuate_oneshot
 	_input_packet.loadout_slot    = _loadout_slot
@@ -40,6 +42,7 @@ func _physics_process(_delta: float) -> void:
 		_look_angle = 0.0
 		_reload = false
 		_interact = false
+		_drop_item = false
 		_actuate = false
 		_actuate_oneshot = false
 		return
@@ -59,6 +62,9 @@ func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("interact"):
 		_interact = true
+	
+	if Input.is_action_just_pressed("drop_item"):
+		_drop_item = true
 	
 	if Input.is_action_pressed("actuate"):
 		_actuate = true
@@ -91,5 +97,6 @@ func disable() -> void:
 func frame_reset() -> void:
 	_reload = false
 	_interact = false
+	_drop_item = false
 	_actuate = false
 	_actuate_oneshot = false

@@ -9,6 +9,11 @@
 config_version=4
 
 _global_script_classes=[ {
+"base": "HTTPRequest",
+"class": "APIRequest",
+"language": "GDScript",
+"path": "res://scripts/api/api_request.gd"
+}, {
 "base": "Node",
 "class": "BulletSpawner",
 "language": "GDScript",
@@ -39,6 +44,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/main/input_rect.gd"
 }, {
+"base": "Control",
+"class": "InteractDialog",
+"language": "GDScript",
+"path": "res://scripts/ui/interact_dialog.gd"
+}, {
 "base": "Resource",
 "class": "LocalWeaponDefinition",
 "language": "GDScript",
@@ -53,6 +63,11 @@ _global_script_classes=[ {
 "class": "MapStaticObject",
 "language": "GDScript",
 "path": "res://scripts/map_gen/map_static_object.gd"
+}, {
+"base": "Timer",
+"class": "Pinger",
+"language": "GDScript",
+"path": "res://scripts/mp/pinger.gd"
 }, {
 "base": "Node",
 "class": "PlayerSpawner",
@@ -85,15 +100,18 @@ _global_script_classes=[ {
 "path": "res://scripts/map_gen/map_generator.gd"
 } ]
 _global_script_class_icons={
+"APIRequest": "",
 "BulletSpawner": "",
 "DebugMenu_Base": "",
 "DebugPolygon": "",
 "GDMath": "",
 "GameHUD": "",
 "InputRect": "",
+"InteractDialog": "",
 "LocalWeaponDefinition": "",
 "MPConnection": "",
 "MapStaticObject": "",
+"Pinger": "",
 "PlayerSpawner": "",
 "WPlayerAnimator": "",
 "WPlayerIKController": "",
@@ -217,6 +235,11 @@ reload={
 debug_spawn_bot={
 "deadzone": 0.5,
 "events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":16777245,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+drop_item={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":0,"physical_scancode":88,"unicode":0,"echo":false,"script":null)
  ]
 }
 

@@ -59,3 +59,10 @@ func get_local_player(id: int) -> WPlayer:
 
 func get_user_player() -> WPlayer:
 	return get_local_player(Global.mp_connection.get_network_id())
+
+
+func clear_instances() -> void:
+	for id in _instance_map:
+		var inst = _instance_map[id]
+		inst.queue_free()
+	_instance_map = {}

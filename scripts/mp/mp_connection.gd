@@ -22,10 +22,14 @@ var _server_address = {
 	secure = 0
 }
 
+var _transfer_stats = {
+	ping_ms = 0
+}
+
 
 signal mp_connected()
 signal mp_disconnected()
-
+signal sync_frame()
 
 func get_network_id() -> int:
 	return _network_id
@@ -71,6 +75,10 @@ func _ready() -> void:
 	
 	GDLogger.log_info_v("MPConnection: Making game server connection")
 
+
+func disconnect_from_host() -> void:
+	_transfer_layer.disconnect_from_host()
+	get_tree().set_network_peer(null)
 
 func set_address(address: String, port: int, secure := 0) -> void:
 	_server_address.ip = address
@@ -130,7 +138,7 @@ puppet func update_global_clock(global_clock: int, transfer_ts: int) -> void:
 
 puppet func update_packet_latency(transfer_ts: int) -> void:
 	WorldSync.calculate_packet_latency(transfer_ts)
-
+	_transfer_stats.ping_ms = OS.get_system_time_msecs() - transfer_ts
 
 puppet func set_peer_mirror_data(mirror_data: Dictionary) -> void:
 	PeerMirror.update_mirror_data(mirror_data)
@@ -142,22 +150,29 @@ puppet func set_door_bindings(bind_data: Dictionary) -> void:
 
 puppet func sync_world_state(ws_data: Array) -> void:
 	WorldSync.unpack_state_data(ws_data)
+	emit_signal("sync_frame")
 
 
 puppet func sync_environment_state(env_data: Dictionary) -> void:
 	EnvironmentSync.unpack_state_data(env_data)
 
 
+puppet func sync_item_states(item_data: Dictionary) -> void:
+	for id in item_data:
+		Global.create_interact_item_instance(id, item_data[id].item_id, item_data[id].position)
+
+
 puppet func update_hud_status_label(status_text: String) -> void:
 	Global.game_hud.update_status_label(status_text)
 
+
+var _delta_tick = 0.0
+const _delta_tick_max = 1.0 / 60.0
 
 func _physics_process(delta: float) -> void:
 	
 	if _transfer_layer_connected:
 		_transfer_layer.poll()
-		
-		send_input_packet()
 		
 		rpc_id(1, "calculate_clock_diff", OS.get_system_time_msecs())
 		
@@ -165,6 +180,12 @@ func _physics_process(delta: float) -> void:
 		
 		# force redraw camera
 		CameraHandler.follow_update()
+		
+		_delta_tick += delta
+		
+		if _delta_tick > _delta_tick_max:
+			send_input_packet()
+			_delta_tick = 0.0
 	
 	
 	if Input.is_action_just_pressed("debug_spawn_bot"):

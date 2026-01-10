@@ -32,4 +32,9 @@ func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("window_fullscreen"):
 		OS.window_fullscreen = !OS.window_fullscreen
+	
+	if Input.is_action_just_pressed("ui_cancel"):
 		
+		if MpManager.is_multiplayer_active():
+			Global.quit_menu.visible = !Global.quit_menu.visible
+			UserInput.disabled = Global.quit_menu.visible

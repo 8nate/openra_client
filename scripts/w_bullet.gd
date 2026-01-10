@@ -11,6 +11,7 @@ extends WBulletLocal
 var _initial_pos = Vector2.ZERO
 var _disabled = false
 
+var collided = false
 
 func _init() -> void:
 	visible = false
@@ -28,7 +29,8 @@ func _physics_process(delta: float) -> void:
 
 
 func destroy() -> void:
-	$sprite.hide()
-	$trail.hide()
-	#$animation_player.play("destroy")
-	queue_free()
+	if collided:
+		yield(Global.mp_connection, "sync_frame")
+		queue_free()
+	else:
+		$animation_player.play("destroy")
